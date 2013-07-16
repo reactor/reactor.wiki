@@ -1,6 +1,5 @@
 .Contents
-***
+
 link:wiki/Home[Home] +
 link:wiki/Getting-Started[Getting Started] +
 link:wiki/Usage-Guide[Usage Guide]
-***
