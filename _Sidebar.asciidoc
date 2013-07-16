@@ -1,9 +1,9 @@
 .Contents
 
 ****
-*link:wiki/Home[Home]* +
-link:wiki/Getting-Started[Getting Started] +
-*link:wiki/Usage-Guide[Usage Guide]*
+*link:Home[Home]* +
+link:Getting-Started[Getting Started] +
+*link:Usage-Guide[Usage Guide]*
 --
 link:http://projectreactor.org/docs/api[API Javadoc]
 ****
