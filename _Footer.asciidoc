@@ -1,1 +1,1 @@
-link:wiki/Home[Home]
+link:wiki/Home[Home] | link:api[API] | link:Usage-Guide[Usage Guide]
