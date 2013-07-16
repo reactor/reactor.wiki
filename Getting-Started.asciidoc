@@ -16,7 +16,7 @@ Three of the most foundational components in Reactor’s `reactor-core` module a
 
 === Selector Matching
 
-There are different kinds of `Selector`s for doing different kinds of matching. The simplest form is just to match one object with another. For example, a `Selector` created from a `String` "parse" will match another `Selector` whose wrapped object is also a `String` "parse" (in this case it's just like a `String.equals(String)`.
+There are different kinds of Selectors for doing different kinds of matching. The simplest form is just to match one object with another. For example, a `Selector` created from a `String` "parse" will match another `Selector` whose wrapped object is also a `String` "parse" (in this case it's just like a `String.equals(String)`.
 
 But a `Selector` can also match another `Selector` based on `Class.isAssignableFrom(Class<?>)`, regular expressions, URL templates, or the like. There are helper methods on the `Selectors` abstract class to make creating these `Selector`s very easy in user code.
 
@@ -41,7 +41,7 @@ Here's is an example of wiring a `Consumer` to a `Selector` on a `Reactor`:
       System.out.println("Received event with data: " + ev.getData());
     }
   });
-  
+
   // Send an event to this Reactor and trigger all actions that match the given key
   reactor.notify("parse", Event.wrap("data"));
 
@@ -65,3 +65,37 @@ In Java 8, the event wiring would become extremely succinct:
   reactor.notify("parse", () -> {
     slurpNextEvent()
   });
+
+== Event Headers
+
+Events have optional associated metadata in the `headers` property. Events are meant to be stateless helpers that provide a consumer with an argument value and related metadata. If you need to communicate information to consumer components, like the IDs of other Reactors that have an interest in the outcome of the work done on this `Event`, then set that information in a header value.
+
+  // Just use the default selector instead of a specific one
+  r.on(new Consumer<Event<String>>() {
+      public void accept(Event<String> ev) {
+        String otherData = ev.getHeaders().get("x-custom-header");
+        // do something with this other data
+      }
+  });
+
+  Event<String> ev = Event.wrap("Hello World!");
+  ev.getHeaders().set("x-custom-header", "ID_TO_ANOTHER_REACTOR");
+  r.notify(ev);
+
+== Registrations
+
+When assigning an `Consumer` to a `Reactor`, a `Registration` is provided to the caller to manage that assignment. `Registration`s can be cancelled, which removes them from the `Reactor` or, if you don't want to remove an consumer entirely but just want to pause its execution for a time, you can accept `pause()` and later `resume()` which will cause the `Dispatcher` to skip over that `Consumer` when finding `Consumer`s that match a given `Selector`.
+
+  Registration reg = r.on($("test"), new Consumer<Event<?>>() { … });
+
+  // pause this consumer so it's not executed for a time
+  reg.pause();
+
+  // later decide to resume it
+  reg.resume();
+
+== Routing
+
+Reactor includes five different kinds of routing for assigned consumers: broadcast, random, round-robin, first, and last. This means that, of the given `Consumer`s assigned to the same `Selector`, the routing will determine whether to execute all the consumers, one of them randomly selected, one of them selected in a round robin fashion, the first matching consumer, or the last matching consumer. The default is to use broadcast routing.
+
+Reactor includes five different kinds of routing for assigned consumers: broadcast, random, round-robin, first, and last. This means that, of the given `Consumer`s assigned to the same `Selector`, the routing will determine whether to execute all the consumers, one of them randomly selected, one of them selected in a round robin fashion, the first matching consumer, or the last matching consumer. The default is to use broadcast routing.
