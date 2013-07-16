@@ -1,11 +1,10 @@
 .Contents
 
 ****
-*link:Home[Home]* +
+link:Home[Home] +
 link:Getting-Started[Getting Started] +
-*link:Usage-Guide[Usage Guide]* +
-link:Tuples[Tuples]
---
+link:Usage-Guide[Usage Guide] +
+link:Tuples[Tuples] +
 link:Streams[Streams] +
 link:Promises[Promises]
 --
