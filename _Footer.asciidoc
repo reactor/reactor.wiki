@@ -1,1 +1,1 @@
-link:wiki/Home[Home] | link:api[API] | link:Usage-Guide[Usage Guide]
+link:wiki/Home[Home] | link:api[API Javadoc] | link:Usage-Guide[Usage Guide]
