@@ -4,6 +4,18 @@ June 2013: Initial creation.
 
 `Reactor` is a foundation for asynchronous applications on the JVM. It provides abstractions for Java, Groovy and other JVM languages to make building event and data-driven applications easier. It’s also really fast. On modest hardware, it's possible to process around 15,000,000 events per second with the fastest non-blocking `Dispatcher`. Other dispatchers are available to provide the developer with a range of choices from thread-pool style, long-running task execution to non-blocking, high-volume task dispatching.
 
+== Build Instructions
+
+`Reactor` uses a Gradle-based build system. Building the code yourself should be a straightforward case of:
+
+  git clone git@github.com:reactor/reactor.git
+  cd reactor
+  ./gradlew test
+
+This should cause the submodules to be compiled and the tests to be run. To install these artifacts to your local Maven repo, use the handly Gradle Maven plugin:
+
+  ./gradlew install
+
 == Installation
 
 Maven artifacts are available in the SpringSource link:http://repo.springsource.org/lib-snapshot/org/projectreactor[snapshot] and link:http://repo.springsource.org/lib-milestone/org/projectreactor[milestone] repositories. To use Reactor in your own project, add these repositories to your build file's repository definitions. For a Gradle project, this would be:
@@ -17,7 +29,12 @@ Maven artifacts are available in the SpringSource link:http://repo.springsource.
   }
 
   dependencies {
-    compile "org.projectreactor:reactor-core:$reactorVersion"
+    // Reactor Core
+    compile 'org.projectreactor:reactor-core:$reactorVersion'
+    // Reactor Groovy
+    compile 'org.projectreactor:reactor-groovy:$reactorVersion'
+    // Reactor Spring
+    compile 'org.projectreactor:reactor-spring:$reactorVersion'
   }
 
 == Overview

@@ -1,5 +1,6 @@
 .Contents
 ***
 *link:Home[Home]* +
-link:Getting-Started[*Getting Started*]
+link:Getting-Started[*Getting Started*] +
+link:Usage-Guide[*Usage Guide*]
 ***
