@@ -3,7 +3,11 @@
 ****
 *link:Home[Home]* +
 link:Getting-Started[Getting Started] +
-*link:Usage-Guide[Usage Guide]*
+*link:Usage-Guide[Usage Guide]* +
+link:Tuples[Tuples]
+--
+link:Streams[Streams] +
+link:Promises[Promises]
 --
 link:http://projectreactor.org/docs/api[API Javadoc]
 ****

@@ -59,3 +59,6 @@ URI template selection can be done with URI templates.
 	// ...or...
 	reactor.on(Selectors.uri("/topic/{name}"), new Consumer<Event<Message>>() { ... });
 
+== Event Routing
+
+Reactors send events to Consumers based on the `EventRouter` in use. By default, no Consumers are filtered out of the selection, which means all Consumers subscribed to a given Selector will be invoked. There are a couple built-in filters provide round-robin and random filtering of Consumers so that if multiple Consumers are subscribed to the same Selector, they will not all be invoked (as is the case with the default PassThroughFilter) but a single Consumer will be selected in a round-robin Selector. Similarly, using a `RandomFilter` will randomly select a Consumer.
