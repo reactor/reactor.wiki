@@ -1,3 +1,42 @@
-# Promises
+= Promises
 
-TODO: promises
+A link:http://reactor.github.io/docs/api/reactor/core/composable/Promise.html[Promise] is a stateful event processor that accepts either a single value or an error. Once either of these values has been accepted, the `Promise` is considered complete.
+
+When a `Promise` is populated with a value, the `onSuccess` Consumers are invoked. When populated with an error, the `onError` Consumers are invoked. When either a success or an error is set, the `onComplete` Consumers are invoked.
+
+Promises aren't created directly. They are meant to handle future values when they are available, so only provide methods for setting Consumers. You can't publish a value to a Promise, instead you use a `Deferred` which produces a `Promise` from its `compose()` method. The Deferred has an `accept()` method on it which is used to populate the Promise.
+
+Promises also need to be aware of a `Dispatcher` to use when publishing events. There are static helper methods on the `Promises` class for creating them.
+
+	Environment env = new Environment();
+
+	// Create a deferred for accepting future values
+	Deferred<String, Promise<String>> deferred = Promises.defer()
+		.env(env)
+		.dispatcher(RING_BUFFER)
+		.get();
+
+	// Set a Consumer for the value
+	deferred.compose().onSuccess(new Consumer<String>() {
+		public void accept(String s) {
+			// handle string when available
+		}
+	});
+
+	// When a value is available, set it on the Deferred
+	deferred.accept("Hello World!");
+
+Promises can also be created in a success or error state right away if the value is already known. This is useful when a Promise should be returned from a method but the value (or error) is immediately available.
+
+	// Create a completed Promise
+	Promise<String> p = Promises.success("Hello World!").get();
+
+	// Consumers assigned on a complete Promise will be submitted immediately
+	p.onSuccess(new Consumer<String>() {
+		public void accept(String s) {
+			// handle string when available
+		}
+	});
+
+	// Create a Promise in an error state
+	Promise<String> p = Promises.<String>error(new IllegalStateException()).get();

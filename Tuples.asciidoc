@@ -1,3 +1,5 @@
-# Tuples
+= Tuples
 
-TODO: tuples
+A `Consumer` only has one argument in it's `accept(T ob)` method. But it's often convenient to pass multiple arguments to an Consumer. Tuples are a convenience class provided by Reactor to help. Tuples are type-safe and can be used to replace custom beans with strongly-typed properties. They are similar to Scala's Tuple class.
+
+For example, pass a `String` and a `Float` to an event Consumer, create a link:http://reactor.github.io/docs/api/reactor/tuple/Tuple2.html[Tuple2<String, Float>].
