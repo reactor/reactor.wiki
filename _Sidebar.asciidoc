@@ -3,10 +3,16 @@
 ****
 link:Home[Home] +
 link:Getting-Started[Getting Started] +
-link:Usage-Guide[Usage Guide] +
+link:Usage-Guide[Usage Guide]
+--
 link:Tuples[Tuples] +
 link:Streams[Streams] +
-link:Promises[Promises]
+link:Promises[Promises] +
+--
+link:Spring[Spring Support]
+--
+link:TcpClient[TcpClient] +
+link:TcpServer[TcpServer]
 --
 link:http://reactor.github.io/docs/api[API Javadoc]
 ****

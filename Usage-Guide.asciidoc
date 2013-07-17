@@ -1,5 +1,9 @@
 = Usage Guide
 
+<<Creating an Environment>>
+<<Handling Events>>
+<<Event Routing>>
+
 == Creating an Environment
 
 An `Environment` is aware of active "profiles" (the default profile is named "default"). The default environment properties reader will look for properties files in the classpath at location `META-INF/reactor/default.properties` and, if the system property `reactor.profiles.active` is set to a comma-separated list of profile names, the properties reader will look for a `META-INF/reactor/$PROFILE.properties` file for each profile referenced.
