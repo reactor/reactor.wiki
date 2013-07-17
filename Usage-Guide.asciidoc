@@ -1,8 +1,8 @@
 = Usage Guide
 
-<<creating-an-environment,Creating an Environment>> +
-<<handling-events,Handling Events>> +
-<<event-routing,Event Routing>>
+link:Usage-Guide#creating-an-envrionment[Creating an Environment] +
+link:Usage-Guide#handling-events[Handling Events] +
+link:Usage-Guide#event-routing[Event Routing]
 
 == Creating an Environment
 
