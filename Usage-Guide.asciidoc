@@ -17,6 +17,8 @@ Pass a reference to this Enivronment when creating components that require a Dis
 	// Reactors are created using a ReactorSpec obtained via factory method
 	Reactor r = Reactors.reactor().env(env).get();
 
+link:Environment[Read more...]
+
 == Handling Events
 
 To assign a handler for a specific `Event`, a `Selector` is required to do the matching.
