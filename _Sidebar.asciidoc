@@ -3,7 +3,8 @@
 ****
 link:https://github.com/reactor/reactor/wiki/Home[Home] +
 link:https://github.com/reactor/reactor/wiki/Getting-Started[Getting Started] +
-link:https://github.com/reactor/reactor/wiki/Usage-Guide[Usage Guide]
+link:https://github.com/reactor/reactor/wiki/Usage-Guide[Usage Guide] +
+link:https://github.com/reactor/reactor/wiki/Environment[Environment]
 --
 link:https://github.com/reactor/reactor/wiki/Tuples[Tuples] +
 link:https://github.com/reactor/reactor/wiki/Streams[Streams] +
