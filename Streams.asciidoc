@@ -4,7 +4,7 @@ A link:http://reactor.github.io/docs/api/reactor/core/composable/Stream.html[Str
 
 == Deferred and Composables
 
-Streams aren't created directly since a `Stream` is a consumer-side concern. The producer side is called a `Deferred`. The Deferred is the object that ties the producer to the consumer and it's this object that data is passed into. A `Deferred` is also a `Consumer`, so to pass data into a `Stream`, call the `accept(T obj)` method.
+Streams aren't created directly since a `Stream` is a consumer-side concern. The producer side is called a link:http://reactor.github.io/docs/api/reactor/core/composable/Deferred.html[Deferred]. The `Deferred` is the object that ties the producer to the consumer and it's this object that data is passed into. A `Deferred` is also a link:http://reactor.github.io/docs/api/reactor/function/Consumer.html[Consumer], so to pass data into a `Stream`, call the link:http://reactor.github.io/docs/api/reactor/function/Consumer.html#accept(T)[accept(T)] method.
 
 	Environment env = new Environment();
 
