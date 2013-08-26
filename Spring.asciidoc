@@ -8,46 +8,45 @@ Since creating the initial `Environment` is a standard part of using Reactor in 
 
 Using the `@EnableReactor` annotation also configures the `BeanPostProcessor` to post-process your beans that have methods annotated with the `@Selector` annotation. Here's an example of a POJO bean definition that uses annotations to consume events published to a `Reactor` bean defined in the same `ApplicationContext`:
 
-		/**
-		 * HandlerBean.java
-		 */
-		@Component
-		public class HandlerBean {
-			
-			@Selector(value="test.topic", reactor="@rootReactor")
-			public void handleTestTopic(Event<String> evt) {
-				// handle the event
-			}
+    /**
+     * HandlerBean.java
+     */
+    @Component
+    public class HandlerBean {
 
-		}
+      @Selector(value="test.topic", reactor="@rootReactor")
+      public void handleTestTopic(Event<String> evt) {
+        // handle the event
+      }
 
-		/**
-		 * ReactorConfig.java
-		 */
-		@Configuration
-		@EnableReactor
-		@ComponentScan
-		public class ReactorConfig {
-			
-			@Bean
-			public Reactor rootReactor(Environment env) {
-				// implicit Environment is injected into bean def method
-				return Reactors.reactor().env(env).get();
-			}
+    }
 
-		}
+    /**
+     * ReactorConfig.java
+     */
+    @Configuration
+    @EnableReactor
+    @ComponentScan
+    public class ReactorConfig {
+
+      @Bean
+      public Reactor rootReactor(Environment env) {
+        // implicit Environment is injected into bean def method
+        return Reactors.reactor().env(env).get();
+      }
+      
+    }
 
 Any other components who also have the same `Reactor` injected into them can publish events to it, while the POJO handler beans can handle the events.
 
-		@Service
-		public class TestService {
-			
-			@Autowired
-			private Reactor rootReactor;
+    @Service
+    public class TestService {
+      
+      @Autowired
+      private Reactor rootReactor;
 
-			public void fireEvent(String s) {
-				rootReactor.notify("test.topic", Event.wrap(s));
-			}
-
-		}
-		
+      public void fireEvent(String s) {
+        rootReactor.notify("test.topic", Event.wrap(s));
+      }
+      
+    }
