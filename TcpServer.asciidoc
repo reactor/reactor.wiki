@@ -19,7 +19,7 @@ TcpServer<String, String> server = new TcpServerSpec<String, String>()
           // handle line feed data
         }
       });
-      
+
     }
   })
   .get();
@@ -120,8 +120,8 @@ TcpServer<String, String> server = new TcpServerSpec<String, String>()
         public void accept(String line) {
           // handle line feed data
           
-          // respond to client
-          conn.send("Hello World!\\n");
+          // respond to client (newline will be added by codec)
+          conn.send("Hello World!");
         }
       });
 
