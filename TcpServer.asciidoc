@@ -8,27 +8,27 @@ To create a `TcpServer`, create an instance of `TcpServerSpec<IN, OUT>` whose ge
 Environment env = new Environment();
 
 TcpServer<String, String> server = new TcpServerSpec<String, String>()
-	.env(env)
-	.codec(StandardCodecs.LINE_FEED_CODEC)
-	.consume(new Consumer<TcpConnection<String, String>>() {
-		public void accept(TcpConnection<String, String> conn) {
-			// for each connection, process incoming data
-			conn.in().consume(new Consumer<String>() {
-				public void accept(String line) {
-					// handle line feed data
-				}
-			});
-		}
-	})
-	.get();
+  .env(env)
+  .codec(StandardCodecs.LINE_FEED_CODEC)
+  .consume(new Consumer<TcpConnection<String, String>>() {
+    public void accept(TcpConnection<String, String> conn) {
+      // for each connection, process incoming data
+      conn.in().consume(new Consumer<String>() {
+        public void accept(String line) {
+          // handle line feed data
+        }
+      });
+    }
+  })
+  .get();
 
 server.start();
 ----
 
-## Codec Support
+== Codec Support
 
 Reactor's `TcpServer` and `TcpClient` support a link:http://reactor.github.io/docs/api/reactor/tcp/encoding/Codec.html[Codec] to transform data from and to raw link:http://reactor.github.io/docs/api/reactor/io/Buffer.html[Buffer]s. There are no special Encoder and Decoder interfaces to implement. The Codec functionality simply provides a way to hand off instances of link:http://reactor.github.io/docs/api/reactor/function/Function.html[Function<IN, OUT>] to the server. Whether the `Codec` returns a new instance of `Function<IN,OUT>` from the link:http://reactor.github.io/docs/api/reactor/tcp/encoding/Codec.html#decoder(reactor.function.Consumer)[decoder(Consumer<T> next)] and link:http://reactor.github.io/docs/api/reactor/tcp/encoding/Codec.html#encoder()[encoder()] methods is domain-specific. In cases where transcoding is stateless, it's safe to create the encoders and decoders as instance--or even static--memebers of the `Codec` implementation (see the existing codecs for examples). But it's also possible to create stateful encoders and decoders because each new `TcpConnection` will call the `Codec.encoder` and `Codec.decoder` methods to obtain an instance of the appropriate transcoders.
 
-## Request/Reply
+== Request/Reply
 
 Although Reactor's TCP support is a strong fit for high-volume ingest, you can use the `TcpServer` as a general TCP server. When ready to communicate asynchronously with the client, call the link:http://reactor.github.io/docs/api/reactor/tcp/TcpConnection.html#send(OUT)[TcpConnection.send(OUT)] method. To obtain a `Consumer<OUT>` to pass to other components that expect a Consumer, call the link:http://reactor.github.io/docs/api/reactor/tcp/TcpConnection.html#out()[TcpConnection.out()] method.
