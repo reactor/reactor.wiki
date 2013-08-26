@@ -1,13 +1,14 @@
 = TcpServer
 
-Reactor includes abstractions to help ingesting data via TCP. The `TcpServer` comes with a default implementation based on Netty 4 but is extensible and other implementations could be plugged in. As with most components in Reactor, a `TcpServer` isn't instantiated directly. Instead, a common `TcpServerSpec` is created and configured and the spec provides user code with the configured server, ready to start.
+Reactor includes powerful abstractions for high-speed data ingestion via TCP. The `TcpServer` comes with a default implementation based on Netty 4 but is extensible and other implementations could be plugged in. As with most components in Reactor, a `TcpServer` isn't instantiated directly. Instead, a standard `TcpServerSpec` is created and configured and the spec provides user code with the configured server, ready to start.
 
 To create a `TcpServer`, create an instance of `TcpServerSpec<IN, OUT>` whose generic signature matches the type of object you're working with in Consumers. If you're not doing anything with the data, a default pass-through `Codec` will be used. The standard `LineFeedCodec` will turn incoming data into a String very efficiently and split it up based on a newline character. This is probably the easiest way to get started working with Reactor's TCP support.
 
 ----
 Environment env = new Environment();
 
-TcpServer<String, String> server = new TcpServerSpec<String, String>()
+// create a spec using the Netty-based server
+TcpServer<String, String> server = new TcpServerSpec<String, String>(NettyTcpServer.class)
   .env(env)
   .codec(StandardCodecs.LINE_FEED_CODEC)
   .consume(new Consumer<TcpConnection<String, String>>() {
@@ -129,8 +130,19 @@ TcpServer<String, String> server = new TcpServerSpec<String, String>()
   })
   .get()
   .start();
-
-
 ----
 
 To obtain a `Consumer<OUT>` to pass to other components that expect a Consumer, call the link:http://reactor.github.io/docs/api/reactor/tcp/TcpConnection.html#out()[TcpConnection.out()] method.
+
+----
+Consumer<TcpConnection<String, String>> consumer = new Consumer<TcpConnection<String, String>>() {
+  public void accept(final TcpConnection<String, String> conn) {
+    
+    final Consumer<String> out = conn.out();
+
+    // result will be accepted into Consumer and passed to client
+    service.doLongLookup(out);
+
+  }
+};
+----
