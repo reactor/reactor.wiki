@@ -6,25 +6,25 @@ A link:http://reactor.github.io/docs/api/reactor/core/composable/Stream.html[Str
 
 Streams aren't created directly since a `Stream` is a consumer-side concern. The producer side is called a link:http://reactor.github.io/docs/api/reactor/core/composable/Deferred.html[Deferred]. The `Deferred` is the object that ties the producer to the consumer and it's this object that data is passed into. A `Deferred` is also a link:http://reactor.github.io/docs/api/reactor/function/Consumer.html[Consumer], so to pass data into a `Stream`, call the link:http://reactor.github.io/docs/api/reactor/function/Consumer.html#accept(T)[accept(T)] method.
 
-	Environment env = new Environment();
+  Environment env = new Environment();
 
-	// Create a deferred for accepting stream values
-	Deferred<String, Stream<String>> deferred = Streams.<String>defer()
-		.env(env)
-		.dispatcher(RING_BUFFER)
-		.get();
+  // Create a deferred for accepting stream values
+  Deferred<String, Stream<String>> deferred = Streams.<String>defer()
+    .env(env)
+    .dispatcher(RING_BUFFER)
+    .get();
 
-	Stream<String> stream = deferred.compose();
+  Stream<String> stream = deferred.compose();
 
-	// consume values
-	stream.consume(new Consumer<String>() {
-		public void accept(String s) {
-			// handle string when available
-		}
-	});
+  // consume values
+  stream.consume(new Consumer<String>() {
+    public void accept(String s) {
+      // handle string when available
+    }
+  });
 
-	// producer calls accept
-	deferred.accept("Hello World!");
+  // producer calls accept
+  deferred.accept("Hello World!");
 
 Generally the two halves of the Deferred/Stream combination are not in the same scope. If you're creating an API for your application, you would likely create a `Deferred` inside a method call and retain a reference to that Deferred so you can publish values to it asynchronously. You would then return a `Stream<T>` to the caller so it could interact with the values.
 
@@ -32,19 +32,19 @@ Generally the two halves of the Deferred/Stream combination are not in the same 
 
 The real power of the Stream API lies in the composition functions for transforming and filtering data.
 
-	Stream<String> filtered = stream
-		.map(new Function<String, String>() {
-			public String apply(String s) {
-				// turn input String into output String
-				return s.toLowerCase();
-			}
-		})
-		.filter(new Predicate<String>() {
-			public boolean test(String s) {
-				// test String
-				return s.startsWith("nsprefix:");
-			}
-		});
+  Stream<String> filtered = stream
+    .map(new Function<String, String>() {
+      public String apply(String s) {
+        // turn input String into output String
+        return s.toLowerCase();
+      }
+    })
+    .filter(new Predicate<String>() {
+      public boolean test(String s) {
+        // test String
+        return s.startsWith("nsprefix:");
+      }
+    });
 
 The `filtered` Stream now contains only lowercased values that start with "nsprefix:".
 

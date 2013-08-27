@@ -4,12 +4,12 @@ A `Consumer` only has one argument in it's `accept(T ob)` method. But it's often
 
 For example, pass a `String` and a `Float` to an event Consumer, create a `Tuple2<String, Float>`.
 
-	reactor.on($("topic"), new Consumer<Tuple2<String, Float>>() {
-		public void accept(Tuple2<String, Float> tuple) {
-			String s = tuple.getT1();
-			Float f = tuple.getT2();
-		}
-	});
+  reactor.on($("topic"), new Consumer<Tuple2<String, Float>>() {
+    public void accept(Tuple2<String, Float> tuple) {
+      String s = tuple.getT1();
+      Float f = tuple.getT2();
+    }
+  });
 
-	Tuple2<String, Float> tuple = Tuple.of("Hello World!", Float.valueOf(1.0));
-	reactor.notify("topic", Event.wrap(tuple));
+  Tuple2<String, Float> tuple = Tuple.of("Hello World!", Float.valueOf(1.0));
+  reactor.notify("topic", Event.wrap(tuple));

@@ -10,12 +10,12 @@ An `Environment` is aware of active "profiles" (the default profile is named "de
 
 The `Environment` maintains references to the Dispatchers created from the profile's properties file. In the default configuration, only one `Environment` instance is needed per JVM to keep the number of threads used by the Dispatchers relatively small.
 
-	final Environment env = new Environment();
+  final Environment env = new Environment();
 
 Pass a reference to this Enivronment when creating components that require a Dispatcher.
 
-	// Reactors are created using a ReactorSpec obtained via factory method
-	Reactor r = Reactors.reactor().env(env).get();
+  // Reactors are created using a ReactorSpec obtained via factory method
+  Reactor r = Reactors.reactor().env(env).get();
 
 link:Environment[Read more...]
 
@@ -23,47 +23,47 @@ link:Environment[Read more...]
 
 To assign a handler for a specific `Event`, a `Selector` is required to do the matching.
 
-	reactor.on($("topic"), new Consumer<Event<Message>>() { ... });
-	// if you don't like the $, use the `object()` method
-	reactor.on(Selectors.object("topic"), new Consumer<Event<Message>>() { ... });
+  reactor.on($("topic"), new Consumer<Event<Message>>() { ... });
+  // if you don't like the $, use the `object()` method
+  reactor.on(Selectors.object("topic"), new Consumer<Event<Message>>() { ... });
 
 To notify the Reactor of an available Event, call the `notify()` method:
 
-	Message msg = msgService.nextMessage();
-	reactor.notify("topic", Event.wrap(msg));
+  Message msg = msgService.nextMessage();
+  reactor.notify("topic", Event.wrap(msg));
 
 Several types of built-in Selectors are available to match by Object, Class, RegEx, or URI template.
 
 It's common in Reactor application to publish errors by the exception class. To handle errors this way, use the `ClassSelector`.
 
-	// T() is a static helper function on the Selectors object to create a ClassSelector
-	reactor.on(T(IllegalArgumentException.class), new Consumer<Event<IllegalArgumentException>>() { ... });
+  // T() is a static helper function on the Selectors object to create a ClassSelector
+  reactor.on(T(IllegalArgumentException.class), new Consumer<Event<IllegalArgumentException>>() { ... });
 
 Errors will be published using the exception class type as the key:
 
-	try {
-		// do something that might generate an exception
-	} catch (Throwable t) {
-		reactor.notify(t.getClass(), Event.wrap(t));
-	}
+  try {
+    // do something that might generate an exception
+  } catch (Throwable t) {
+    reactor.notify(t.getClass(), Event.wrap(t));
+  }
 
 Topic selection can be done with regular expressions.
 
-	// R() is a static helper function on the Selectors object to create a RegexSelector
-	reactor.on(R("topic.([a-z0-9]+)"), new Consumer<Event<Message>>() { ... });
-	// ...or...
-	reactor.on(Selectors.regex("topic.([a-z0-9]+)"), new Consumer<Event<Message>>() { ... });
+  // R() is a static helper function on the Selectors object to create a RegexSelector
+  reactor.on(R("topic.([a-z0-9]+)"), new Consumer<Event<Message>>() { ... });
+  // ...or...
+  reactor.on(Selectors.regex("topic.([a-z0-9]+)"), new Consumer<Event<Message>>() { ... });
 
 URI template selection can be done with URI templates.
 
-	// U() is a static helper method on the Selectors object to create a UriTemplateSelector
-	reactor.on(U("/topic/{name}"), new Consumer<Event<Message>>() {
-		public void accept(Event<Message> ev) {
-			String name = ev.getHeaders().get("name");
-		}
-	})
-	// ...or...
-	reactor.on(Selectors.uri("/topic/{name}"), new Consumer<Event<Message>>() { ... });
+  // U() is a static helper method on the Selectors object to create a UriTemplateSelector
+  reactor.on(U("/topic/{name}"), new Consumer<Event<Message>>() {
+    public void accept(Event<Message> ev) {
+      String name = ev.getHeaders().get("name");
+    }
+  })
+  // ...or...
+  reactor.on(Selectors.uri("/topic/{name}"), new Consumer<Event<Message>>() { ... });
 
 == Event Routing
 

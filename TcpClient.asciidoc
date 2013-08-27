@@ -13,24 +13,24 @@ Environment env = new Environment();
 
 // create a spec using the Netty-based client
 TcpClient<String, String> client = new TcpClientSpec<String, String>(NettyTcpClient.class)
-		.env(env)
-		.codec(StandardCodecs.LINE_FEED_CODEC)
-		.connect("localhost", 8080)
-		.get();
+    .env(env)
+    .codec(StandardCodecs.LINE_FEED_CODEC)
+    .connect("localhost", 8080)
+    .get();
 
 client.open().consume(new Consumer<TcpConnection<String, String>>() {
-	public void accept(TcpConnection<String, String> conn) {
-		
-		conn.in().consume(new Consumer<String>() {
-			public void accept(String line) {
-				// handle lines of incoming data
-			}
-		});
+  public void accept(TcpConnection<String, String> conn) {
+    
+    conn.in().consume(new Consumer<String>() {
+      public void accept(String line) {
+        // handle lines of incoming data
+      }
+    });
 
-		// write data to the server
-		conn.send("Hello World!");
+    // write data to the server
+    conn.send("Hello World!");
 
-	}
+  }
 });
 ----
 
@@ -46,34 +46,34 @@ To use the reconnect functionality, you need to pass an implementation of the `R
 Environment env = new Environment();
 
 TcpClient<String, String> client = new TcpClientSpec<String, String>(NettyTcpClient.class)
-		.env(env)
-		.codec(StandardCodecs.LINE_FEED_CODEC)
-		.connect("localhost", 8080)
-		.get();
+    .env(env)
+    .codec(StandardCodecs.LINE_FEED_CODEC)
+    .connect("localhost", 8080)
+    .get();
 
 Stream<TcpConnection<String, String>> connections = client.open(new Reconnect() {
-	public Tuple2<InetSocketAddress, Long> reconnect(InetSocketAddress currentAddress, int attempt) {
+  public Tuple2<InetSocketAddress, Long> reconnect(InetSocketAddress currentAddress, int attempt) {
 
-		// try reconnecting 3 times
-		switch (attempt) {
-			case 1:
-				return Tuple.of(currentAddress, 100L);
-			case 2:
-				return Tuple.of(currentAddress, 500L);
-			case 3:
-				return Tuple.of(currentAddress, 1000L);
-			default:
-				// try to connect somewhere else
-				return Tuple.of(nextHost(currentAddress), 0L);
-		}
+    // try reconnecting 3 times
+    switch (attempt) {
+      case 1:
+        return Tuple.of(currentAddress, 100L);
+      case 2:
+        return Tuple.of(currentAddress, 500L);
+      case 3:
+        return Tuple.of(currentAddress, 1000L);
+      default:
+        // try to connect somewhere else
+        return Tuple.of(nextHost(currentAddress), 0L);
+    }
 
-	}
+  }
 });
 
 connections.consume(new Consumer<TcpConnection<String, String>>() {
-	public void accept(TcpConnection<String, String> conn) {
-		// handle each connection, including reconnects
-	}
+  public void accept(TcpConnection<String, String> conn) {
+    // handle each connection, including reconnects
+  }
 });
 ----
 
@@ -85,28 +85,28 @@ To attach a handler to that event, call the appropriate method (using the Stream
 
 ----
 connections.consume(new Consumer<TcpConnection<String, String>>() {
-	public void accept(final TcpConnection<String, String> conn) {
+  public void accept(final TcpConnection<String, String> conn) {
 
-		// handle each connection, including reconnects
-		conn.on()
-			.close(new Runnable() {
-				public void run() {
-					// handle connection close event
-				}
-			})
-			.readIdle(5000, new Runnable() {
-				public void run() {
-					// no data read for 5 seconds, ping client
-					conn.send("ping");
-				}
-			})
-			.writeIdle(5000, new Runnable() {
-				public void run() {
-					// no data written for 5 seconds, ping client
-					conn.send("ping");
-				}
-			})
+    // handle each connection, including reconnects
+    conn.on()
+      .close(new Runnable() {
+        public void run() {
+          // handle connection close event
+        }
+      })
+      .readIdle(5000, new Runnable() {
+        public void run() {
+          // no data read for 5 seconds, ping client
+          conn.send("ping");
+        }
+      })
+      .writeIdle(5000, new Runnable() {
+        public void run() {
+          // no data written for 5 seconds, ping client
+          conn.send("ping");
+        }
+      })
 
-	}
+  }
 });
 ----
