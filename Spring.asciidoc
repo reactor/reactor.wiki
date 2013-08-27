@@ -58,3 +58,21 @@ public class TestService {
 == Request/Reply with Annotated Handlers
 
 If you're using annotated handler beans as Consumers using the `@Selector` annotation, your method can also serve as a request/reply handler by returning a value. To tell the BeanPostProcessor where to send the return value, use the `@ReplyTo("topic")` annotation on your handler method.
+
+----
+@Component
+public class HandlerBean {
+
+  @Autowired
+  @Qualifier("rootReactor")
+  private Reactor reactor;
+
+  @Selector("test.topic")
+  @ReplyTo("reply.topic")
+  public String handleTestTopic(Event<String> evt) {
+    return "Hello World!";
+  }
+
+}
+----
+
