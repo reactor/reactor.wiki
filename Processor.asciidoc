@@ -9,48 +9,48 @@ Creation of a `Processor` happens through a `ProcessorSpec`:
  * Frame object for use inside a RingBuffer.
  */
 public class Frame {
-	int type;
-	Buffer message;
+  int type;
+  Buffer message;
 }
 
 // Create a Processor for handling Frames
 Processor<Frame> processor = new ProcessorSpec<Frame>()
-	.dataSupplier(new Supplier<Frame>() {
-		public Frame get() {
-			return new Frame();
-		}
-	})
-	.consume(new Consumer<Frame>() {
-		public void accept(Frame frame) {
-			
-			// handle each updated Frame of data
-			switch(frame.type) {
-				case 0: 
-					// handle error frame
-					break;
-				case 1:
-					// handle response frame
-					break;
-				default:
-					break;
-			}
+  .dataSupplier(new Supplier<Frame>() {
+    public Frame get() {
+      return new Frame();
+    }
+  })
+  .consume(new Consumer<Frame>() {
+    public void accept(Frame frame) {
+      
+      // handle each updated Frame of data
+      switch(frame.type) {
+        case 0: 
+          // handle error frame
+          break;
+        case 1:
+          // handle response frame
+          break;
+        default:
+          break;
+      }
 
-		}
-	})
-	.get();
+    }
+  })
+  .get();
 
 // Producer prepares operations and updates Frame data
 for(Event<Message> evt : events) {
-	Message msg = evt.getData();
+  Message msg = evt.getData();
 
-	Operation<Frame> op = processor.prepare();
-	Frame f = op.get();
-	
-	f.type = msg.getType();
-	f.message = msg.getBuffer();
+  Operation<Frame> op = processor.prepare();
+  Frame f = op.get();
+  
+  f.type = msg.getType();
+  f.message = msg.getBuffer();
 
-	// Consumer is invoked on Operation.commit(), which is RingBuffer.publish()
-	op.commit();
+  // Consumer is invoked on Operation.commit(), which is RingBuffer.publish()
+  op.commit();
 }
 ----
 
@@ -60,14 +60,14 @@ The `Processor` can also handle operations in batches of any size (though we've 
 
 ----
 processor.batch(events.size(), new Consumer<Frame>() {
-	ListIterator<Message> msgs = events.listIterator();
-	
-	public void accept(Frame frame) {
-		Message msg = msgs.next();
+  ListIterator<Message> msgs = events.listIterator();
+  
+  public void accept(Frame frame) {
+    Message msg = msgs.next();
 
-		f.type = msg.getType();
-		f.message = msg.getBuffer();
-	}
+    f.type = msg.getType();
+    f.message = msg.getBuffer();
+  }
 });
 ----
 
