@@ -1,1 +1,1 @@
-link:wiki/Home[Home] | link:wiki/Usage-Guide[Usage Guide] | link:wiki/Tuples[Tuples] | link:wiki/Streams[Streams] | link:wiki/Promises[Promises] | link:http://reactor.github.io/docs/api[API Javadoc]
+link:https://github.com/reactor/reactor/wiki/Home[Home] | link:https://github.com/reactor/reactor/wiki/Usage-Guide[Usage Guide] | link:https://github.com/reactor/reactor/wiki/Tuples[Tuples] | link:https://github.com/reactor/reactor/wiki/Streams[Streams] | link:https://github.com/reactor/reactor/wiki/Promises[Promises] | link:http://reactor.github.io/docs/api[API Javadoc]
