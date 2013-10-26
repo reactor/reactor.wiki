@@ -30,11 +30,11 @@ Maven artifacts are available in the SpringSource link:http://repo.springsource.
 
   dependencies {
     // Reactor Core
-    compile 'org.projectreactor:reactor-core:$reactorVersion'
+    compile "org.projectreactor:reactor-core:$reactorVersion"
     // Reactor Groovy
-    compile 'org.projectreactor:reactor-groovy:$reactorVersion'
+    compile "org.projectreactor:reactor-groovy:$reactorVersion"
     // Reactor Spring
-    compile 'org.projectreactor:reactor-spring:$reactorVersion'
+    compile "org.projectreactor:reactor-spring:$reactorVersion"
   }
 
 == Overview
