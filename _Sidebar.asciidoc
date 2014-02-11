@@ -11,8 +11,8 @@ link:https://github.com/reactor/reactor/wiki/Streams[Streams] +
 link:https://github.com/reactor/reactor/wiki/Promises[Promises] +
 link:https://github.com/reactor/reactor/wiki/Processor[Processor (LMAX Disruptor) Support] +
 --
-link:https://github.com/reactor/reactor/wiki/Spring[Spring Support]
-link:https://github.com/reactor/reactor/wiki/AsyncTaskExecutor[AsyncTaskExecutor Support]
+link:https://github.com/reactor/reactor/wiki/Spring[Spring Support] +
+link:https://github.com/reactor/reactor/wiki/AsyncTaskExecutor[AsyncTaskExecutor Support] +
 --
 link:https://github.com/reactor/reactor/wiki/TcpClient[TcpClient] +
 link:https://github.com/reactor/reactor/wiki/TcpServer[TcpServer]
