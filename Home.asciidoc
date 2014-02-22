@@ -21,11 +21,11 @@ This should cause the submodules to be compiled and the tests to be run. To inst
 Maven artifacts are available in the SpringSource link:http://repo.springsource.org/libs-snapshot/org/projectreactor[snapshot] and link:http://repo.springsource.org/libs-milestone/org/projectreactor[milestone] repositories. To use Reactor in your own project, add these repositories to your build file's repository definitions. For a Gradle project, this would be:
 
   ext {
-    reactorVersion = '1.0.0.RC1'
+    reactorVersion = '1.0.0.RELEASE'
   }
 
   repositories {
-    maven { url 'http://repo.springsource.org/libs-milestone' }
+    maven { url 'http://repo.springsource.org/libs-release' }
   }
 
   dependencies {
