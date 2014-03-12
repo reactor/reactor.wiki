@@ -12,13 +12,13 @@ You can, of course, create Dispatchers directly in your code. There may be times
 
 == Events, Selectors and Consumers
 
-Three of the most foundational components in Reactor’s `reactor-core` module are the `Selector`, the `Consumer`, and the `Event`. A `Consumer` can be assigned to a `Reactor` by using a `Selector`, which is a simple abstraction to provide flexibility when finding the `Consumer`s to invoke for an `Event`. A range of default selectors are available. From plain `String`s to regular expressions to Spring MVC-style URL templates.
+Three of the most foundational components in Reactor’s `reactor-core` module are the `Selector`, the `Consumer`, and the `Event`. A `Consumer` can be assigned to a `Reactor` by using a `Selector`, which is a simple abstraction to provide flexibility when finding the ++Consumer++s to invoke for an `Event`. A range of default selectors are available. From plain ++String++s to regular expressions to Spring MVC-style URL templates.
 
 === Selector Matching
 
 There are different kinds of Selectors for doing different kinds of matching. The simplest form is just to match one object with another. For example, a `Selector` created from a `String` "parse" will match another `Selector` whose wrapped object is also a `String` "parse" (in this case it's just like a `String.equals(String)`.
 
-But a `Selector` can also match another `Selector` based on `Class.isAssignableFrom(Class<?>)`, regular expressions, URL templates, or the like. There are helper methods on the `Selectors` abstract class to make creating these `Selector`s very easy in user code.
+But a `Selector` can also match another `Selector` based on `Class.isAssignableFrom(Class<?>)`, regular expressions, URL templates, or the like. There are helper methods on the `Selectors` abstract class to make creating these ++Selector++s very easy in user code.
 
 Here's is an example of wiring a `Consumer` to a `Selector` on a `Reactor`:
 
@@ -84,7 +84,7 @@ Events have optional associated metadata in the `headers` property. Events are m
 
 == Registrations
 
-When assigning an `Consumer` to a `Reactor`, a `Registration` is provided to the caller to manage that assignment. `Registration`s can be cancelled, which removes them from the `Reactor` or, if you don't want to remove an consumer entirely but just want to pause its execution for a time, you can accept `pause()` and later `resume()` which will cause the `Dispatcher` to skip over that `Consumer` when finding `Consumer`s that match a given `Selector`.
+When assigning an `Consumer` to a `Reactor`, a `Registration` is provided to the caller to manage that assignment. ++Registration++s can be cancelled, which removes them from the `Reactor` or, if you don't want to remove an consumer entirely but just want to pause its execution for a time, you can accept `pause()` and later `resume()` which will cause the `Dispatcher` to skip over that `Consumer` when finding ++Consumer++s that match a given `Selector`.
 
   Registration reg = r.on($("test"), new Consumer<Event<?>>() { … });
 
@@ -96,5 +96,5 @@ When assigning an `Consumer` to a `Reactor`, a `Registration` is provided to the
 
 == Routing
 
-Reactor includes five different kinds of routing for assigned consumers: broadcast, random, round-robin, first, and last. This means that, of the given `Consumer`s assigned to the same `Selector`, the routing will determine whether to execute all the consumers, one of them randomly selected, one of them selected in a round robin fashion, the first matching consumer, or the last matching consumer. The default is to use broadcast routing.
+Reactor includes five different kinds of routing for assigned consumers: broadcast, random, round-robin, first, and last. This means that, of the given ++Consumer++s assigned to the same `Selector`, the routing will determine whether to execute all the consumers, one of them randomly selected, one of them selected in a round robin fashion, the first matching consumer, or the last matching consumer. The default is to use broadcast routing.
 
