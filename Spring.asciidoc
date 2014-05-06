@@ -8,7 +8,7 @@ Since creating the initial `Environment` is a standard part of using Reactor in 
 
 Using the `@EnableReactor` annotation also configures the `BeanPostProcessor` to post-process your beans that have methods annotated with the `@Selector` annotation. Here's an example of a POJO bean definition that uses annotations to consume events published to a `Reactor` bean defined in the same `ApplicationContext`:
 
-----
+```java
 /**
  * HandlerBean.java
  */
@@ -37,11 +37,11 @@ public class ReactorConfig {
   }
 
 }
-----
+```
 
 Any other components who also have the same `Reactor` injected into them can publish events to it, while the POJO handler beans can handle the events.
 
-----
+```java
 @Service
 public class TestService {
 
@@ -53,13 +53,13 @@ public class TestService {
   }
 
 }
-----
+```
 
 == Request/Reply with Annotated Handlers
 
 If you're using annotated handler beans as Consumers using the `@Selector` annotation, your method can also serve as a request/reply handler by returning a value. To tell the BeanPostProcessor where to send the return value, use the `@ReplyTo("topic")` annotation on your handler method.
 
-----
+```java
 @Component
 public class HandlerBean {
 
@@ -74,5 +74,5 @@ public class HandlerBean {
   }
 
 }
-----
+```
 
