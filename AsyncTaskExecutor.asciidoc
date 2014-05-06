@@ -46,4 +46,4 @@ public class AppConfig {
 By default, a `WorkQueueAsyncTaskExecutor` will be configured with a thread count equal to the number of processors in the machine.
 
 ***
-[1] - [AsyncTaskExecutor Javadoc](http://docs.spring.io/spring/docs/4.0.x/javadoc-api/index.html?org/springframework/core/task/AsyncTaskExecutor.html)
+[1] - http://docs.spring.io/spring/docs/4.0.x/javadoc-api/index.html?org/springframework/core/task/AsyncTaskExecutor.html
