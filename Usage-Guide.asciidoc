@@ -1,6 +1,6 @@
 = Usage Guide
 
-link:Usage-Guide#creating-an-envrionment[Creating an Environment] +
+link:Usage-Guide#creating-an-environment[Creating an Environment] +
 link:Usage-Guide#handling-events[Handling Events] +
 link:Usage-Guide#event-routing[Event Routing]
 
@@ -12,7 +12,7 @@ The `Environment` maintains references to the Dispatchers created from the profi
 
   final Environment env = new Environment();
 
-Pass a reference to this Enivronment when creating components that require a Dispatcher.
+Pass a reference to this Environment when creating components that require a Dispatcher.
 
   // Reactors are created using a ReactorSpec obtained via factory method
   Reactor r = Reactors.reactor().env(env).get();
