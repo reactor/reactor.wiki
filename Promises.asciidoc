@@ -63,7 +63,7 @@ A key feature of Promises is that they are composable. The link:http://reactor.g
 
   deferred.accept("12.2");
 
-A Promise can also be filtered. A call to the link:http://reactor.github.io/docs/api/reactor/core/composable/Promise.html#filter(reactor.function.Predicate)[filter(Predicate<T> p)] method will return a new `Promise<T>` that will, depending on the Predicate check, either be poplated with the result value or be in error if the Predicate test fails.
+A Promise can also be filtered. A call to the link:http://reactor.github.io/docs/api/reactor/core/composable/Promise.html#filter(reactor.function.Predicate)[filter(Predicate<T> p)] method will return a new `Promise<T>` that will, depending on the Predicate check, either be populated with the result value or be in error if the Predicate test fails.
 
   Deferred<Float, Promise<Float>> deferred = Promises.<Float>defer().get();
 
