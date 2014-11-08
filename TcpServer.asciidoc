@@ -11,8 +11,8 @@ Environment env = new Environment();
 TcpServer<String, String> server = new TcpServerSpec<String, String>(NettyTcpServer.class)
   .env(env)
   .codec(StandardCodecs.LINE_FEED_CODEC)
-  .consume(new Consumer<TcpConnection<String, String>>() {
-    public void accept(TcpConnection<String, String> conn) {
+  .consume(new Consumer<NetChannel<String, String>>() {
+    public void accept(NetChannel<String, String> conn) {
 
       // for each connection, process incoming data
       conn.in().consume(new Consumer<String>() {
@@ -107,14 +107,14 @@ Whether the `Codec` returns a new instance of `Function<IN,OUT>` from the link:h
 
 == Request/Reply
 
-Although Reactor's TCP support is a strong fit for high-volume ingest, you can use the `TcpServer` as a general TCP server. When ready to communicate asynchronously with the client, call the link:http://reactor.github.io/docs/api/reactor/tcp/TcpConnection.html#send(OUT)[TcpConnection.send(OUT)] method. 
+Although Reactor's TCP support is a strong fit for high-volume ingest, you can use the `TcpServer` as a general TCP server. When ready to communicate asynchronously with the client, call the link:http://reactor.github.io/docs/api/reactor/net/NetChannel.html#send(OUT)[NetChannel.send(OUT)] method. 
 
 ----
 TcpServer<String, String> server = new TcpServerSpec<String, String>()
   .env(env)
   .codec(StandardCodecs.LINE_FEED_CODEC)
-  .consume(new Consumer<TcpConnection<String, String>>() {
-    public void accept(final TcpConnection<String, String> conn) {
+  .consume(new Consumer<NetChannel<String, String>>() {
+    public void accept(final NetChannel<String, String> conn) {
       
       // for each connection, process incoming data
       conn.in().consume(new Consumer<String>() {
@@ -132,11 +132,11 @@ TcpServer<String, String> server = new TcpServerSpec<String, String>()
   .start();
 ----
 
-To obtain a `Consumer<OUT>` to pass to other components that expect a Consumer, call the link:http://reactor.github.io/docs/api/reactor/tcp/TcpConnection.html#out()[TcpConnection.out()] method.
+To obtain a `Consumer<OUT>` to pass to other components that expect a Consumer, call the link:http://reactor.github.io/docs/api/reactor/net/NetChannel.html#out()[NetChannel.out()] method.
 
 ----
-Consumer<TcpConnection<String, String>> consumer = new Consumer<TcpConnection<String, String>>() {
-  public void accept(final TcpConnection<String, String> conn) {
+Consumer<NetChannel<String, String>> consumer = new Consumer<NetChannel<String, String>>() {
+  public void accept(final NetChannel<String, String> conn) {
     
     final Consumer<String> out = conn.out();
 
