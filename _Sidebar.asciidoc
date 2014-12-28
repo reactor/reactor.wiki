@@ -8,7 +8,7 @@ link:https://github.com/reactor/reactor/wiki/Environment[Environment]
 --
 link:https://github.com/reactor/reactor/wiki/Tuples[Tuples] +
 link:https://github.com/reactor/reactor/wiki/Streams%20in%20Reactor%201.x[Streams in Reactor 1.x] +
-link:https://github.com/reactor/reactor/wiki/Promises[Promises] +
+link:https://github.com/reactor/reactor/wiki/Promises%20in%20Reactor%201.x[Promises in Reactor 1.x] +
 link:https://github.com/reactor/reactor/wiki/Processor[Processor (LMAX Disruptor) Support] +
 --
 link:https://github.com/reactor/reactor/wiki/Spring[Spring Support] +
