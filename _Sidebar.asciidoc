@@ -7,7 +7,7 @@ link:https://github.com/reactor/reactor/wiki/Usage-Guide[Usage Guide] +
 link:https://github.com/reactor/reactor/wiki/Environment[Environment]
 --
 link:https://github.com/reactor/reactor/wiki/Tuples[Tuples] +
-link:https://github.com/reactor/reactor/wiki/Streams[Streams] +
+link:https://github.com/reactor/reactor/wiki/Streams in Reactor 1.x [Streams] +
 link:https://github.com/reactor/reactor/wiki/Promises[Promises] +
 link:https://github.com/reactor/reactor/wiki/Processor[Processor (LMAX Disruptor) Support] +
 --
