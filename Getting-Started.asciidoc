@@ -24,7 +24,7 @@ Here's is an example of wiring a `Consumer` to a `Selector` on a `Reactor`:
 
   // This helper method is like jQuery’s.
   // It just creates a Selector instance so you don’t have to "new" one up.
-  import static reactor.event.selector.Selectors.$;
+  import static reactor.event.selector.Selectors.*;
   
   Environment env = new Environment();
   
