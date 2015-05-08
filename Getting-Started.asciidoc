@@ -1,3 +1,8 @@
+= ATTENTION: current production-ready 2.0.1.RELEASE documentation is available on http://projectreactor.io
+
+```
+```
+
 = Getting Started
 
 Each `Reactor` you create needs a `Dispatcher` to execute tasks. By default, with no configuration, you'll get a synchronous Dispatcher. This works fine for testing but is probably not what you want for a real application.

@@ -1,3 +1,8 @@
+= ATTENTION: current production-ready 2.0.1.RELEASE documentation is available on http://projectreactor.io
+
+```
+```
+
 = Usage Guide
 
 link:Usage-Guide#creating-an-environment[Creating an Environment] +

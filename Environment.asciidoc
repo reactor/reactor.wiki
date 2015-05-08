@@ -1,3 +1,8 @@
+= ATTENTION: current production-ready 2.0.1.RELEASE documentation is available on http://projectreactor.io
+
+```
+```
+
 = The Reactor Environment
 
 Before you can do anything useful with Reactor, you need to create a long-lived `Environment` instance which holds the configured Dispatchers and properties that influence how Reactor components behave. Each instance of an Environment will contain its own set of Dispatchers, so be careful how many instances of these you create. If possible, only one instance per JVM is recommended.

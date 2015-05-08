@@ -1,3 +1,8 @@
+= ATTENTION: current production-ready 2.0.1.RELEASE documentation is available on http://projectreactor.io
+
+```
+```
+
 = TcpClient
 
 Reactor includes a powerful but easy-to-use TCP client that allows you to asynchronously communicate with TCP servers. The `Codec` support is common between the `TcpClient` and `TcpServer`, so whatever codecs work for the server will also work for the client. The TcpClient also includes support for heartbeat during connection idle times and intelligent reconnect in case of a connection being dropped.

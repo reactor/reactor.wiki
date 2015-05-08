@@ -1,3 +1,8 @@
+= ATTENTION: current production-ready 2.0.1.RELEASE documentation is available on http://projectreactor.io
+
+```
+```
+
 = TcpServer
 
 Reactor includes powerful abstractions for high-speed data ingestion via TCP. The `TcpServer` comes with a default implementation based on Netty 4 but is extensible and other implementations could be plugged in. As with most components in Reactor, a `TcpServer` isn't instantiated directly. Instead, a standard `TcpServerSpec` is created and configured and the spec provides user code with the configured server, ready to start.

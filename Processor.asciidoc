@@ -1,3 +1,8 @@
+= ATTENTION: current production-ready 2.0.1.RELEASE documentation is available on http://projectreactor.io
+
+```
+```
+
 = Processor (LMAX Disruptor) Support
 
 The `Processor` is a thin abstraction around the link:https://github.com/LMAX-Exchange/disruptor[LMAX Disruptor RingBuffer] designed for high performance. Unlike a `Reactor`, a `Processor` has no awareness of dispatching or Selectors and doesn't directly support dynamic Consumer assignment (that can be achieved by using the `DelegatingConsumer`). The primary goal of the `Processor` is to expose the power of the Disruptor RingBuffer as closely to the core as possible, without introducing unnecessary overhead.
