@@ -1,0 +1,32 @@
+== Periodic Table of Elements ==
+(including fictional ones if no interesting real element exists)
+sources:
+https://en.wikipedia.org/wiki/List_of_chemical_elements
+https://en.wikipedia.org/wiki/List_of_fictional_elements,_materials,_isotopes_and_atomic_particles
+
+A Aluminium (✅ "new and shiny")
+B Bismuth (✅ interesting bismuth crystal)
+C Carbon or Californium
+D Dysprosium ("hard to get", but we can make it easier 😄)
+E Einsteinium
+F Fluorine (the latin 'fluere', "to flow")
+G Gold
+H Hydrogen / Helium
+I Iron
+J ???
+K Krypton
+L Lead
+M Mercury
+N Neon
+O Oxygen
+P Plutonium
+Q ???
+R Rhenium ('Rhenus', the Latin name for the *river* "Rhine")
+S Silicon
+T Thorium (Thor, god of lightning fast libraries)
+U Uranium / Unobtainium
+V Vibranium (fictional metal, Captain America's shield)
+W ???
+X Xenon (greek 'xenos', "strange")
+Y ???
+Z Zinc
