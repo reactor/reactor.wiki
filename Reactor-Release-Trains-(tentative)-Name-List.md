@@ -9,7 +9,7 @@ sources:
 list:
 * [x] A Aluminium ("new and shiny")
 * [x] B Bismuth (interesting bismuth crystal)
-* [ ] C Carbon or Californium
+* [x] C Californium (~Carbon~)
 * [ ] D Dysprosium ("hard to get", but we can make it easier 😄)
 * [ ] E Einsteinium
 * [ ] F Fluorine (the latin 'fluere', "to flow")
