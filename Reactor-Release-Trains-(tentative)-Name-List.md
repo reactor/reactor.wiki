@@ -10,8 +10,8 @@ list:
 * [x] A Aluminium ("new and shiny")
 * [x] B Bismuth (interesting bismuth crystal)
 * [x] C Californium (~Carbon~)
-* [ ] D Dysprosium ("hard to get", but we can make it easier 😄)
-* [ ] E Einsteinium
+* [x] D Dysprosium ("hard to get", but we can make it easier 😄)
+* [x] E ~Einsteinium~ Europium
 * [ ] F Fluorine (the latin 'fluere', "to flow")
 * [ ] G Gold
 * [ ] H Hydrogen / Helium
